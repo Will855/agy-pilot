@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI (Python)
+    uses: Will855/.github/.github/workflows/ci-python.yml@v1
+    timeout-minutes: 10
+    with:
+      python-version: "3.12"
+      working-directory: "."
+      # httpx lo necesitan pilot.core.decision_client y pilot.core.kev_daemon.
+      extra-requirements: "httpx"
+      test-path: "pilot/tests"
+      run-tests: true
