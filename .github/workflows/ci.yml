@@ -16,7 +16,6 @@ jobs:
   ci:
     name: CI (Python)
     uses: Will855/.github/.github/workflows/ci-python.yml@v1
-    timeout-minutes: 10
     with:
       python-version: "3.12"
       working-directory: "."
